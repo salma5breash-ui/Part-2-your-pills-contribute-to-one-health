@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Health Horizon • Medicine Cabinet Check-Up</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & Fraunces for warm editorial headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF9F6',
+            sage: {
+              DEFAULT: '#3D6B58',
+              light: '#EAF2EE',
+              dark: '#2B4E3F',
+            },
+            amberwarm: {
+              DEFAULT: '#D9822B',
+              light: '#FDF3E7',
+              dark: '#B56619',
+            },
+            slateink: '#1E293B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Fraunces', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-cream text-slateink font-sans antialiased selection:bg-sage-light selection:text-sage-dark min-h-screen">
+
+  <!-- Main Container -->
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- Publication Header -->
+    <header class="text-center mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-light text-sage font-semibold text-xs sm:text-sm tracking-wide uppercase mb-4 shadow-xs">
+        <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-6-9h12M5.636 5.636l12.728 12.728M18.364 5.636L5.636 18.364" />
+        </svg>
+        <span>One Health Horizon • Interactive Guide</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slateink tracking-tight mb-3">
+        Medicine Cabinet Check-Up
+      </h1>
+      <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+        A quick pharmacist-guided self-check to protect human, animal, and environmental health—right from home.
+      </p>
+    </header>
+
+    <!-- Live One Health Score & Readiness Meter Card -->
+    <section aria-label="One Health Readiness Score" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-stone-200/80 mb-8 sticky top-3 z-20 backdrop-blur-md bg-white/95">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Your One Health Readiness</span>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="score-percentage" class="font-serif text-3xl sm:text-4xl font-bold text-sage">0%</span>
+            <span id="readiness-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-amberwarm-light text-amberwarm-dark transition-colors duration-300">
+              <span class="w-2 h-2 rounded-full bg-amberwarm"></span>
+              <span id="badge-label">Getting Started</span>
+            </span>
+          </div>
+        </div>
+        <div class="text-left sm:text-right">
+          <span id="checked-counter" class="text-sm font-medium text-slate-500">0 of 9 habits checked</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden mb-3" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-container">
+        <div id="progress-bar-fill" class="h-full bg-sage rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+      </div>
+
+      <!-- Pharmacist Dynamic Feedback -->
+      <p id="pharmacist-feedback" class="text-sm text-slate-600 leading-relaxed">
+        Check off the habits you already practice at home to see your One Health impact and discover easy next steps.
+      </p>
+    </section>
+
+    <!-- 3-Pillar Self-Check Sections -->
+    <main class="space-y-6 mb-10" id="checklist-container">
+
+      <!-- Habit 1: Responsible Use -->
+      <section class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-stone-200/80 transition-all">
+        <div class="flex items-start gap-3.5 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-sage-light text-sage flex items-center justify-center shrink-0 mt-0.5">
+            <!-- Shield / Capsule Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Habit 1 • Human &amp; Shared Health</span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-slateink mt-0.5">Responsible Use</h2>
+            <p class="text-sm text-slate-500 mt-1">Using infection-fighting medicines wisely stops germs from learning to resist them.</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <label class="habit-item flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200/90 hover:border-sage/50 hover:bg-sage-light/30 cursor-pointer transition-all select-none">
+            <input type="checkbox" class="habit-checkbox mt-1 w-5 h-5 rounded-md accent-sage text-sage border-stone-300 focus:ring-sage cursor-pointer shrink-0" data-pillar="Responsible Use" data-text="Never save leftover antibiotics for future illnesses" />
+            <span class="text-sm sm:text-base text-slateink leading-snug">
+              I never save leftover antibiotics or antiparasitics for future illnesses.
+            </span>
+          </label>
+
+          <label class="habit-item flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200/90 hover:border-sage/50 hover:bg-sage-light/30 cursor-pointer transition-all select-none">
+            <input type="checkbox" class="habit-checkbox mt-1 w-5 h-5 rounded-md accent-sage text-sage border-stone-300 focus:ring-sage cursor-pointer shrink-0" data-pillar="Responsible Use" data-text="Never share prescriptions between family members or pets" />
+            <span class="text-sm sm:text-base text-slateink leading-snug">
+              I never share prescriptions between family members or between people and pets.
+            </span>
+          </label>
+
+          <label class="habit-item flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200/90 hover:border-sage/50 hover:bg-sage-light/30 cursor-pointer transition-all select-none">
+            <input type="checkbox" class="habit-checkbox mt-1 w-5 h-5 rounded-md accent-sage text-sage border-stone-300 focus:ring-sage cursor-pointer shrink-0" data-pillar="Responsible Use" data-text="Always finish the full prescribed course of medicine" />
+            <span class="text-sm sm:text-base text-slateink leading-snug">
+              I always finish the full prescribed course of infection-fighting medicine, even when symptoms improve early.
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Habit 2: Safe Disposal -->
+      <section class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-stone-200/80 transition-all">
+        <div class="flex items-start gap-3.5 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-amberwarm-light text-amberwarm-dark flex items-center justify-center shrink-0 mt-0.5">
+            <!-- Water / Leaf Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amberwarm-dark">Habit 2 • Environmental Health</span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-slateink mt-0.5">Safe Disposal</h2>
+            <p class="text-sm text-slate-500 mt-1">Keeping active drug traces out of waterways, soil, and wildlife habitats.</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <label class="habit-item flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200/90 hover:border-sage/50 hover:bg-sage-light/30 cursor-pointer transition-all select-none">
+            <input type="checkbox" class="habit-checkbox mt-1 w-5 h-5 rounded-md accent-sage text-sage border-stone-300 focus:ring-sage cursor-pointer shrink-0" data-pillar="Safe Disposal" data-text="Never flush expired or unused pills down the toilet or sink" />
+            <span class="text-sm sm:text-base text-slateink leading-snug">
+              I never flush expired or unused pills down the toilet or pour liquid medicines down the sink.
+            </span>
+          </label>
+
+          <label class="habit-item flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200/90 hover:border-sage/50 hover:bg-sage-light/30 cursor-pointer transition-all select-none">
+            <input type="checkbox" class="habit-checkbox mt-1 w-5 h-5 rounded-md accent-sage text-sage border-stone-300 focus:ring-sage cursor-pointer shrink-0" data-pillar="Safe Disposal" data-text="Check for local pharmacy take-back programs first" />
+            <span class="text-sm sm:text-base text-slateink leading-snug">
+              I check for local pharmacy take-back bins or community drop-off programs first.
+            </span>
+          </label>
+
+          <label class="habit-item flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200/90 hover:border-sage/50 hover:bg-sage-light/30 cursor-pointer transition-all select-none">
+            <input type="checkbox" class="habit-checkbox mt-1 w-5 h-5 rounded-md accent-sage text-sage border-stone-300 focus:ring-sage cursor-pointer shrink-0" data-pillar="Safe Disposal" data-text="Seal uncrushed home-trashed pills with coffee grounds or cat litter" />
+            <span class="text-sm sm:text-base text-slateink leading-snug">
+              When trashing medicines at home, I seal uncrushed pills in a bag with coffee grounds or cat litter.
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Habit 3: Smart Storage -->
+      <section class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-stone-200/80 transition-all">
+        <div class="flex items-start gap-3.5 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-sage-light text-sage flex items-center justify-center shrink-0 mt-0.5">
+            <!-- Home / Heart Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Habit 3 • Pet &amp; Family Safety</span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-slateink mt-0.5">Smart Storage</h2>
+            <p class="text-sm text-slate-500 mt-1">Protecting medicine potency and preventing accidental household mix-ups.</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <label class="habit-item flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200/90 hover:border-sage/50 hover:bg-sage-light/30 cursor-pointer transition-all select-none">
+            <input type="checkbox" class="habit-checkbox mt-1 w-5 h-5 rounded-md accent-sage text-sage border-stone-300 focus:ring-sage cursor-pointer shrink-0" data-pillar="Smart Storage" data-text="Store medicines in a cool, dry place—not a steamy bathroom" />
+            <span class="text-sm sm:text-base text-slateink leading-snug">
+              My medicines are stored in a cool, dry place—not a warm, humid bathroom cabinet.
+            </span>
+          </label>
+
+          <label class="habit-item flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200/90 hover:border-sage/50 hover:bg-sage-light/30 cursor-pointer transition-all select-none">
+            <input type="checkbox" class="habit-checkbox mt-1 w-5 h-5 rounded-md accent-sage text-sage border-stone-300 focus:ring-sage cursor-pointer shrink-0" data-pillar="Smart Storage" data-text="Store pet medications in a separate, labeled bin from human medicines" />
+            <span class="text-sm sm:text-base text-slateink leading-snug">
+              Pet medications are stored in a separate, clearly labeled bin or drawer from human medicines.
+            </span>
+          </label>
+
+          <label class="habit-item flex items-start gap-3.5 p-3.5 rounded-xl border border-stone-200/90 hover:border-sage/50 hover:bg-sage-light/30 cursor-pointer transition-all select-none">
+            <input type="checkbox" class="habit-checkbox mt-1 w-5 h-5 rounded-md accent-sage text-sage border-stone-300 focus:ring-sage cursor-pointer shrink-0" data-pillar="Smart Storage" data-text="Keep all pill bottles out of reach of children and curious pets" />
+            <span class="text-sm sm:text-base text-slateink leading-snug">
+              All pill bottles and blister packs are kept securely out of reach of children and curious pets.
+            </span>
+          </label>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Quick Safe Disposal Guide Mini-Drawer / Interactive Lookup -->
+    <section aria-label="Quick Safe Disposal Guide" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-stone-200/80 mb-8">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-amberwarm-light text-amberwarm-dark flex items-center justify-center font-bold text-sm">Rx</span>
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-slateink">Quick Safe Disposal Guide</h2>
+        </div>
+        <button id="toggle-guide-btn" type="button" aria-expanded="true" class="text-xs sm:text-sm font-semibold text-sage hover:text-sage-dark px-3 py-1.5 rounded-lg bg-sage-light/70 hover:bg-sage-light transition-colors cursor-pointer">
+          Hide Guide
+        </button>
+      </div>
+
+      <div id="disposal-guide-body" class="transition-all">
+        <p class="text-sm text-slate-600 mb-4">
+          Not sure what to do with a leftover bottle? Select a medicine type below for pharmacist-recommended disposal steps:
+        </p>
+
+        <!-- Selector Pills -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4" role="tablist" aria-label="Medicine Categories">
+          <button type="button" class="disposal-tab active-tab text-left px-4 py-3 rounded-xl border-2 border-sage bg-sage-light/60 text-sage-dark font-semibold text-sm transition-all cursor-pointer" data-category="antibiotics">
+            💊 Antibiotic / Prescription Pills
+          </button>
+          <button type="button" class="disposal-tab text-left px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/70 hover:border-sage/40 text-slateink font-medium text-sm transition-all cursor-pointer" data-category="liquid">
+            🧴 Liquid Medicine &amp; Syrups
+          </button>
+          <button type="button" class="disposal-tab text-left px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/70 hover:border-sage/40 text-slateink font-medium text-sm transition-all cursor-pointer" data-category="pet">
+            🐾 Pet Medications &amp; Dewormers
+          </button>
+          <button type="button" class="disposal-tab text-left px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/70 hover:border-sage/40 text-slateink font-medium text-sm transition-all cursor-pointer" data-category="otc">
+            🌿 Over-the-Counter &amp; Vitamins
+          </button>
+        </div>
+
+        <!-- Disposal Recommendation Display Box -->
+        <div id="disposal-advice-box" class="rounded-xl bg-cream border border-stone-200 p-4 sm:p-5">
+          <div class="flex items-start gap-3">
+            <span class="text-lg mt-0.5" id="disposal-icon">✅</span>
+            <div>
+              <h3 id="disposal-title" class="font-semibold text-slateink text-base mb-1">Antibiotic &amp; Prescription Pills</h3>
+              <p id="disposal-steps" class="text-sm text-slate-700 leading-relaxed mb-2">
+                <strong>Best option:</strong> Drop off at a local pharmacy take-back kiosk. <strong>At-home backup:</strong> Never crush pills or flush them. Mix whole pills with used coffee grounds, dirt, or cat litter inside a sealed zip-top bag, scratch out personal details on the empty bottle, and place in household trash.
+              </p>
+              <p id="disposal-why" class="text-xs text-sage-dark font-medium">
+                Why it matters: Prevents active antimicrobials from entering rivers and fueling resistance in aquatic bacteria.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Bar: Copy Pledge & Reset -->
+    <section aria-label="Share or Reset Check-Up" class="bg-sage text-white rounded-2xl p-6 sm:p-8 shadow-md text-center">
+      <h2 class="font-serif text-xl sm:text-2xl font-bold mb-2">Ready to Join the One Health Conversation?</h2>
+      <p class="text-sage-light text-sm sm:text-base max-w-lg mx-auto mb-6 leading-relaxed">
+        Copy your personalized check-up summary below and paste it into the Substack comments to share which habit you’re focusing on this week!
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button id="copy-pledge-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amberwarm hover:bg-amberwarm-dark text-white font-semibold text-sm sm:text-base shadow-sm transition-all cursor-pointer active:scale-[0.99]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span>Copy My Pledge / Summary</span>
+        </button>
+
+        <button id="reset-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm sm:text-base transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Reset Check-Up</span>
+        </button>
+      </div>
+
+      <!-- Non-blocking Inline Toast Notification -->
+      <div id="toast-message" role="status" aria-live="polite" class="mt-4 hidden">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-sage-dark text-xs sm:text-sm font-semibold shadow-sm">
+          <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span id="toast-text">Copied to clipboard! Ready to paste into Substack comments.</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Hidden textarea fallback for reliable clipboard copy in iFrames -->
+    <textarea id="clipboard-buffer" class="sr-only" aria-hidden="true" tabindex="-1"></textarea>
+
+    <!-- Footer -->
+    <footer class="text-center mt-8 text-xs text-slate-400">
+      <p>Created for readers of <strong>One Health Horizon</strong> • Educational self-check only; always consult your pharmacist or veterinarian for specific medical advice.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Safe Disposal Data Dictionary
+      const disposalData = {
+        antibiotics: {
+          icon: '💊',
+          title: 'Antibiotic & Prescription Pills',
+          steps:
+            '<strong>Best option:</strong> Drop off at a local pharmacy take-back kiosk. <strong>At-home backup:</strong> Never crush pills or flush them. Mix whole pills with used coffee grounds, dirt, or cat litter inside a sealed zip-top bag, scratch out personal details on the empty bottle, and place in household trash.',
+          why: 'Why it matters: Prevents active antimicrobials from entering rivers and fueling resistance in aquatic bacteria.',
+        },
+        liquid: {
+          icon: '🧴',
+          title: 'Liquid Medicine & Oral Syrups',
+          steps:
+            '<strong>Best option:</strong> Bring tightly capped bottles to a pharmacy take-back program. <strong>At-home backup:</strong> Do not pour down the drain. Pour the liquid into a sealable container filled with absorbent material like cat litter, sawdust, or flour, seal tightly, and place in the trash.',
+          why: 'Why it matters: Wastewater treatment plants cannot fully filter dissolved drug compounds from sink water.',
+        },
+        pet: {
+          icon: '🐾',
+          title: 'Pet Medications & Dewormers',
+          steps:
+            '<strong>Best option:</strong> Ask your veterinary clinic or local pharmacy if they accept unused pet medications. <strong>At-home backup:</strong> Seal uncrushed chewables or tablets in a bag with unappealing waste (like coffee grounds) so neighborhood pets and wildlife are not tempted to eat them.',
+          why: 'Why it matters: Flavored pet chews can accidentally poison wildlife or stray animals if tossed loose in open trash.',
+        },
+        otc: {
+          icon: '🌿',
+          title: 'Over-the-Counter & Vitamins',
+          steps:
+            '<strong>Best option:</strong> Check community collection events or pharmacy disposal bins. <strong>At-home backup:</strong> Remove from blister packs or bottles, mix with coffee grounds or cat litter in a sealed bag, and discard in household trash. Recycle clean cardboard boxes.',
+          why: 'Why it matters: Even common pain relievers and supplements can disrupt aquatic ecosystems when flushed.',
+        },
+      };
+
+      // DOM Elements
+      const checkboxes = Array.from(document.querySelectorAll('.habit-checkbox'));
+      const scoreEl = document.getElementById('score-percentage');
+      const badgeEl = document.getElementById('readiness-badge');
+      const badgeLabelEl = document.getElementById('badge-label');
+      const counterEl = document.getElementById('checked-counter');
+      const progressBarContainer = document.getElementById('progress-bar-container');
+      const progressBarFill = document.getElementById('progress-bar-fill');
+      const feedbackEl = document.getElementById('pharmacist-feedback');
+
+      const toggleGuideBtn = document.getElementById('toggle-guide-btn');
+      const disposalGuideBody = document.getElementById('disposal-guide-body');
+      const disposalTabs = Array.from(document.querySelectorAll('.disposal-tab'));
+      const disposalIcon = document.getElementById('disposal-icon');
+      const disposalTitle = document.getElementById('disposal-title');
+      const disposalSteps = document.getElementById('disposal-steps');
+      const disposalWhy = document.getElementById('disposal-why');
+
+      const copyPledgeBtn = document.getElementById('copy-pledge-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const toastMessage = document.getElementById('toast-message');
+      const toastText = document.getElementById('toast-text');
+      const clipboardBuffer = document.getElementById('clipboard-buffer');
+
+      let toastTimer = null;
+
+      // Update Score, Progress Bar, Badge, and Pharmacist Feedback
+      function updateReadiness() {
+        const total = checkboxes.length;
+        const checkedCount = checkboxes.filter((cb) => cb.checked).length;
+        const percent = Math.round((checkedCount / total) * 100);
+
+        // Update visual card states for checked items
+        checkboxes.forEach((cb) => {
+          const parentLabel = cb.closest('.habit-item');
+          if (cb.checked) {
+            parentLabel.classList.add('bg-sage-light/40', 'border-sage');
+            parentLabel.classList.remove('border-stone-200/90');
+          } else {
+            parentLabel.classList.remove('bg-sage-light/40', 'border-sage');
+            parentLabel.classList.add('border-stone-200/90');
+          }
+        });
+
+        // Update numbers & progress bar
+        scoreEl.textContent = `${percent}%`;
+        counterEl.textContent = `${checkedCount} of ${total} habits checked`;
+        progressBarFill.style.width = `${percent}%`;
+        progressBarContainer.setAttribute('aria-valuenow', percent);
+
+        // Determine badge tier & pharmacist message
+        if (checkedCount === 0) {
+          badgeLabelEl.textContent = 'Getting Started';
+          badgeEl.className =
+            'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-amberwarm-light text-amberwarm-dark transition-colors duration-300';
+          feedbackEl.textContent =
+            'Check off the habits you already practice at home to see your One Health impact and discover easy next steps.';
+        } else if (checkedCount <= 3) {
+          badgeLabelEl.textContent = 'Building Momentum';
+          badgeEl.className =
+            'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-amberwarm-light text-amberwarm-dark transition-colors duration-300';
+          feedbackEl.textContent =
+            'Great start! Every small shift in how you store, take, or dispose of medicines helps protect both your household and local waterways.';
+        } else if (checkedCount <= 6) {
+          badgeLabelEl.textContent = 'One Health Steward';
+          badgeEl.className =
+            'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-sage-light text-sage-dark transition-colors duration-300';
+          feedbackEl.textContent =
+            'You’re well on your way! Pick just one unchecked habit above to focus on this week to level up your medicine cabinet.';
+        } else if (checkedCount < total) {
+          badgeLabelEl.textContent = 'One Health Advocate';
+          badgeEl.className =
+            'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-sage-light text-sage-dark transition-colors duration-300';
+          feedbackEl.textContent =
+            'Impressive work! Your everyday habits are actively slowing antimicrobial resistance and keeping pets and ecosystems safer.';
+        } else {
+          badgeLabelEl.textContent = 'Medicine Cabinet Champion';
+          badgeEl.className =
+            'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-sage text-white transition-colors duration-300';
+          feedbackEl.textContent =
+            '100% ready! Your medicine cabinet is a model of One Health care—protecting people, animals, and our shared environment.';
+        }
+      }
+
+      // Bind checkbox listeners
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', updateReadiness);
+      });
+
+      // Toggle Quick Safe Disposal Guide visibility
+      toggleGuideBtn.addEventListener('click', () => {
+        const isExpanded = toggleGuideBtn.getAttribute('aria-expanded') === 'true';
+        if (isExpanded) {
+          disposalGuideBody.classList.add('hidden');
+          toggleGuideBtn.setAttribute('aria-expanded', 'false');
+          toggleGuideBtn.textContent = 'Show Guide';
+        } else {
+          disposalGuideBody.classList.remove('hidden');
+          toggleGuideBtn.setAttribute('aria-expanded', 'true');
+          toggleGuideBtn.textContent = 'Hide Guide';
+        }
+      });
+
+      // Switch Safe Disposal Guide Tabs
+      disposalTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const category = tab.getAttribute('data-category');
+          const info = disposalData[category];
+          if (!info) return;
+
+          // Update tab styling
+          disposalTabs.forEach((t) => {
+            t.classList.remove('border-2', 'border-sage', 'bg-sage-light/60', 'text-sage-dark', 'font-semibold');
+            t.classList.add('border', 'border-stone-200', 'bg-stone-50/70', 'text-slateink', 'font-medium');
+          });
+          tab.classList.remove('border', 'border-stone-200', 'bg-stone-50/70', 'text-slateink', 'font-medium');
+          tab.classList.add('border-2', 'border-sage', 'bg-sage-light/60', 'text-sage-dark', 'font-semibold');
+
+          // Update content
+          disposalIcon.textContent = info.icon;
+          disposalTitle.textContent = info.title;
+          disposalSteps.innerHTML = info.steps;
+          disposalWhy.textContent = info.why;
+        });
+      });
+
+      // Show non-blocking inline toast message
+      function showToast(message) {
+        toastText.textContent = message;
+        toastMessage.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastMessage.classList.add('hidden');
+        }, 4000);
+      }
+
+      // Copy Pledge / Summary using execCommand for iframe compatibility
+      copyPledgeBtn.addEventListener('click', () => {
+        const total = checkboxes.length;
+        const checkedItems = checkboxes.filter((cb) => cb.checked);
+        const uncheckedItems = checkboxes.filter((cb) => !cb.checked);
+        const percent = Math.round((checkedItems.length / total) * 100);
+        const badgeName = badgeLabelEl.textContent;
+
+        let summaryLines = [
+          `🌿 My One Health Horizon Medicine Cabinet Check-Up: ${percent}% (${badgeName})`,
+        ];
+
+        if (checkedItems.length > 0) {
+          summaryLines.push(`✅ Practicing ${checkedItems.length}/${total} One Health habits at home.`);
+        }
+
+        if (uncheckedItems.length > 0) {
+          const nextHabit = uncheckedItems[0].getAttribute('data-text');
+          summaryLines.push(`🎯 My next step this week: ${nextHabit}.`);
+        } else {
+          summaryLines.push(`🏆 All 9 habits checked—keeping medicines safe for people, pets, and the planet!`);
+        }
+
+        const finalCopyText = summaryLines.join('\n');
+
+        try {
+          clipboardBuffer.value = finalCopyText;
+          clipboardBuffer.classList.remove('sr-only');
+          clipboardBuffer.select();
+          clipboardBuffer.setSelectionRange(0, 99999);
+          const success = document.execCommand('copy');
+          clipboardBuffer.classList.add('sr-only');
+
+          if (success) {
+            showToast('Copied! Paste your summary directly into the Substack comments.');
+          } else {
+            showToast('Ready! Select and copy your check-up summary.');
+          }
+        } catch (err) {
+          clipboardBuffer.classList.add('sr-only');
+          showToast('Unable to auto-copy—please try again.');
+        }
+      });
+
+      // Reset Check-Up
+      resetBtn.addEventListener('click', () => {
+        checkboxes.forEach((cb) => {
+          cb.checked = false;
+        });
+        updateReadiness();
+        showToast('Check-Up reset. Ready for a fresh start!');
+      });
+
+      // Initialize state
+      updateReadiness();
+    })();
+  </script>
+</body>
+</html>
